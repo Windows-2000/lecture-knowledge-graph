@@ -1,6 +1,6 @@
 # YouTube & Lecture Knowledge-Graph Agent
 
-Live site: https://YOUR-SITE.netlify.app
+Live site: https://lecture-knowledge-graph.netlify.app
 
 ## Architecture
 YouTube URL(s) -> extractor.py -> synthesizer.py (Gemini, JSON schema)
