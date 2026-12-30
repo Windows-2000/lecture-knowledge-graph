@@ -1,0 +1,1503 @@
+{
+  "lectures": [
+    {
+      "video_id": "h5Gc1n8ZuU8",
+      "title": "CS50x - Lecture 2 - Arrays",
+      "channel": "CS50",
+      "summary": "This lecture introduces real-world applications of programming in C, including evaluating text reading levels and basic cryptography concepts. It also extensively covers software debugging, contrasting syntax errors with logical bugs, and demonstrating debugging techniques using printf statements, helper function prototypes, and VS Code's debug50 graphical debugger. This lecture segment covers interactive debugging techniques using tools like debug50, step controls, and rubber duck debugging, followed by an in-depth explanation of the four stages of C program compilation: preprocessing, compiling, assembling, and linking using Clang. This lecture covers C compilation, decompilation, C data type memory sizes, RAM memory layout, arrays as contiguous blocks of memory, 0-indexed array manipulation, looping over arrays, avoiding magic numbers using constants, and creating custom functions to compute array averages while avoiding integer truncation. This lecture segment explains C memory representation for characters, arrays, and strings. It covers how strings are implemented as null-terminated character arrays, how memory layout and array indexing work, how to pass arrays to functions, and how to write efficient loops using the strlen function from string.h. This lecture segment covers C string manipulation and loop optimization, character handling functions from ctype.h, command-line arguments using argc and argv, main function return values (exit statuses), and introductory concepts of cryptography, focusing on the Caesar cipher and ROT13.",
+      "notes": [
+        {
+          "seconds": 45,
+          "heading": "Reading Levels and Cryptography Motivation",
+          "points": [
+            "Text complexity can be analyzed mathematically to calculate reading grade levels based on word and sentence structure.",
+            "To perform text analysis or cryptography (encrypting and decrypting messages), text must be represented and manipulated fine-grained in memory using strings."
+          ]
+        },
+        {
+          "seconds": 529,
+          "heading": "Types of Bugs and Compiler Errors",
+          "points": [
+            "Syntax errors prevent the compiler from generating executable code (e.g., missing semicolons, missing header files like stdio.h, or undeclared variable types).",
+            "Logical errors allow code to compile successfully but result in incorrect behavior at runtime (e.g., off-by-one errors in loop conditions)."
+          ]
+        },
+        {
+          "seconds": 835,
+          "heading": "C Variables and the CS50 Library",
+          "points": [
+            "In C, variables must be declared with an explicit data type before use.",
+            "The string data type and input functions like get_string or get_int require including the cs50.h header file."
+          ]
+        },
+        {
+          "seconds": 1082,
+          "heading": "Debugging with Printf and Function Prototypes",
+          "points": [
+            "Temporary printf statements help inspect variable values (like loop counter i) during execution to diagnose off-by-one bugs.",
+            "Functions declared below main require a function prototype declared at the top of the file so the compiler recognizes their signatures."
+          ]
+        },
+        {
+          "seconds": 1572,
+          "heading": "Interactive Debugging with debug50",
+          "points": [
+            "debug50 is a tool built on industry-standard debuggers that allows stepping through code line by line.",
+            "Breakpoints (red dots placed next to line numbers) pause execution so developers can inspect variable states interactively."
+          ]
+        },
+        {
+          "seconds": 1755,
+          "heading": "Variables and Garbage Values in Debugging",
+          "points": [
+            "Debuggers allow developers to inspect memory state and local variable values while code executes.",
+            "Uninitialized variables often display garbage values, which are leftover bit patterns from previous memory usage by the system."
+          ]
+        },
+        {
+          "seconds": 1815,
+          "heading": "Debugger Step Control",
+          "points": [
+            "Breakpoints pause program execution at specific lines.",
+            "The step over action executes the current line of code and advances execution to the next line in the current function."
+          ]
+        },
+        {
+          "seconds": 1939,
+          "heading": "Stepping Into Functions",
+          "points": [
+            "The step into control enters function calls to examine internal variable state and step through logic line by line.",
+            "Stepping through loop iterations helps identify off-by-one errors and subtle relational operator bugs."
+          ]
+        },
+        {
+          "seconds": 2063,
+          "heading": "Breakpoints and For Loop Execution Order",
+          "points": [
+            "Breakpoints specify exactly where code execution should stop.",
+            "A for loop initializes variable values, evaluates the boolean condition, executes the body, and performs the update step iteratively."
+          ]
+        },
+        {
+          "seconds": 2244,
+          "heading": "Rubber Duck and AI Debugging",
+          "points": [
+            "Rubber duck debugging involves explaining code aloud to an inanimate object to expose logical inconsistencies.",
+            "AI tools such as CS50.AI act as virtual rubber ducks, guiding learning without directly giving solutions."
+          ]
+        },
+        {
+          "seconds": 2367,
+          "heading": "Source Code Translation",
+          "points": [
+            "High-level C source code cannot be directly executed by hardware.",
+            "Compilers translate human-readable C source code into machine code consisting of binary zeros and ones."
+          ]
+        },
+        {
+          "seconds": 2489,
+          "heading": "Clang and Make Utility",
+          "points": [
+            "The make command is an automation utility that invokes underlying compilers.",
+            "Clang is the open-source C compiler used to compile C code into executable binaries, defaulting to output filename a.out."
+          ]
+        },
+        {
+          "seconds": 2610,
+          "heading": "Clang Command Line Arguments and Library Linking",
+          "points": [
+            "Compiling C code with external dependencies requires linking library binaries using flags like -lcs50.",
+            "The -o flag specifies the name of the output binary file generated by Clang."
+          ]
+        },
+        {
+          "seconds": 2915,
+          "heading": "The Four Stages of Compilation",
+          "points": [
+            "Preprocessing replaces header directives like #include with the actual contents and function prototypes.",
+            "Compiling converts preprocessed C source code into machine-specific assembly code instructions.",
+            "Assembling converts assembly instructions into binary machine code instructions.",
+            "Linking merges machine code object files with compiled external libraries into a final executable."
+          ]
+        },
+        {
+          "seconds": 3468,
+          "heading": "Compilation and Decompilation",
+          "points": [
+            "Compiling transforms high-level source code into low-level machine code via quantized steps.",
+            "Decompiling attempts to reverse machine code into source code, but high-level constructs like loops lose stylistic distinction."
+          ]
+        },
+        {
+          "seconds": 3711,
+          "heading": "C Data Types and Memory Sizes",
+          "points": [
+            "Data types specify memory byte sizes: bool (1 byte), char (1 byte), int (4 bytes), float (4 bytes), long (8 bytes), double (8 bytes).",
+            "Strings depend on their character length."
+          ]
+        },
+        {
+          "seconds": 3831,
+          "heading": "RAM and Memory Layout",
+          "points": [
+            "RAM consists of indexed byte addresses.",
+            "Variables occupy contiguous blocks of memory inside the memory grid."
+          ]
+        },
+        {
+          "seconds": 3951,
+          "heading": "Integer Truncation and Casting",
+          "points": [
+            "Dividing integers drops fractional components due to integer truncation.",
+            "Casting or dividing by floating-point values promotes operations to return accurate floating-point results."
+          ]
+        },
+        {
+          "seconds": 4326,
+          "heading": "Arrays in C",
+          "points": [
+            "An array is a chunk of contiguous memory storing multiple values of the same type.",
+            "Arrays in C are zero-indexed, starting from index 0 up to N-1."
+          ]
+        },
+        {
+          "seconds": 4627,
+          "heading": "Loops, Constants, and Functions with Arrays",
+          "points": [
+            "For loops iterate through array indices efficiently.",
+            "Constant variables declared with 'const' and capitalized names eliminate magic numbers.",
+            "Functions receiving arrays in C must also explicitly receive array length as a parameter."
+          ]
+        },
+        {
+          "seconds": 5175,
+          "heading": "Passing Arrays to Functions and Array Syntax",
+          "points": [
+            "In C, functions receiving an array must also explicitly receive the array's length as a parameter.",
+            "Array parameters use empty square brackets in definitions, such as type name[].",
+            "Arrays can be initialized statically using curly braces, like int scores[] = {72, 73, 33}."
+          ]
+        },
+        {
+          "seconds": 5356,
+          "heading": "Characters, Data Types, and ASCII Encoding",
+          "points": [
+            "Single quotes indicate single char literals, while double quotes denote strings.",
+            "A char stores an 8-bit numeric value mapped via the ASCII standard (e.g., 'H' corresponds to decimal 72).",
+            "Printing a char using %i outputs its underlying integer representation."
+          ]
+        },
+        {
+          "seconds": 5602,
+          "heading": "Strings as Character Arrays",
+          "points": [
+            "A string in C is under the hood an array of contiguous characters.",
+            "Individual characters within a string can be accessed using standard array bracket notation s[i].",
+            "Arrays of strings create 2D character access structures like words[0][0]."
+          ]
+        },
+        {
+          "seconds": 5783,
+          "heading": "The Null Character",
+          "points": [
+            "Strings are terminated automatically by the compiler using a null character represented as \\0 (NUL, ASCII 0).",
+            "A string with N visible characters requires N + 1 bytes of memory to store the null terminator.",
+            "Functions like printf use the null terminator to determine where string memory ends."
+          ]
+        },
+        {
+          "seconds": 6514,
+          "heading": "String Length and String Library Efficiency",
+          "points": [
+            "String length can be manually calculated by counting characters until encountering \\0.",
+            "The standard library header string.h provides the strlen function for string length calculation.",
+            "Calling strlen inside a for loop condition causes redundant computations on every iteration, so storing the length in a variable is preferable for design efficiency."
+          ]
+        },
+        {
+          "seconds": 7067,
+          "heading": "String Loop Optimization and ASCII Math",
+          "points": [
+            "Initializing variables like loop length outside the check condition avoids repeated calls to strlen inside loop conditions.",
+            "Multiple variables of the same data type can be initialized prior to the first semicolon in a C for-loop.",
+            "Characters can be treated mathematically using ASCII values; subtracting 32 from a lowercase ASCII character converts it to its uppercase counterpart."
+          ]
+        },
+        {
+          "seconds": 7428,
+          "heading": "Character Handling with ctype.h",
+          "points": [
+            "The ctype.h standard header file provides built-in functions for character checking and transformation.",
+            "Functions like islower checks if a character is lowercase, while toupper converts lowercase letters to uppercase while leaving other characters unchanged.",
+            "Using built-in library functions simplifies code maintenance and reduces manual arithmetic logic."
+          ]
+        },
+        {
+          "seconds": 7608,
+          "heading": "Command Line Arguments with argc and argv",
+          "points": [
+            "The main function signature int main(int argc, string argv[]) accepts command-line arguments.",
+            "argc stores the total count of arguments typed at the command prompt.",
+            "argv is an array of strings containing the argument values, where argv[0] is the program's execution path or name."
+          ]
+        },
+        {
+          "seconds": 8098,
+          "heading": "Program Exit Status",
+          "points": [
+            "The integer returned by main represents an exit status indicating success or failure.",
+            "By convention, returning 0 signals successful completion, while non-zero integers signal specific errors.",
+            "In command line environments, terminal commands like echo $? inspect the exit status of the previously executed program."
+          ]
+        },
+        {
+          "seconds": 8408,
+          "heading": "Introduction to Cryptography and Ciphers",
+          "points": [
+            "Cryptography is the practice of converting human-readable plaintext into unreadable ciphertext using an algorithm and key.",
+            "The Caesar cipher shifts alphabet letters by a fixed key value; decryption inverts this shift.",
+            "ROT13 is a specific Caesar cipher using a rotation shift of 13 characters."
+          ]
+        }
+      ],
+      "snippets": [
+        {
+          "seconds": 1392,
+          "language": "c",
+          "code": "#include <cs50.h>\n#include <stdio.h>\n\nvoid print_column(int height);\n\nint main(void)\n{\n    int h = get_int(\"Height: \");\n    print_column(h);\n}\n\nvoid print_column(int height)\n{\n    for (int i = 0; i < height; i++)\n    {\n        printf(\"#\\n\");\n    }\n}",
+          "explanation": "Example of modularizing brick column printing into a helper function with a prototype at the top and a corrected 0-indexed loop."
+        },
+        {
+          "seconds": 2735,
+          "language": "bash",
+          "code": "clang -o hello hello.c -lcs50",
+          "explanation": "Compiles hello.c using Clang, outputs the executable binary named hello, and links the CS50 library."
+        },
+        {
+          "seconds": 2915,
+          "language": "c",
+          "code": "#include <cs50.h>\n#include <stdio.h>\n\nint main(void)\n{\n    string name = get_string(\"What's your name? \");\n    printf(\"hello, %s\\n\", name);\n}",
+          "explanation": "A standard C program that requires preprocessing for headers and linking for CS50 library functions."
+        },
+        {
+          "seconds": 4446,
+          "language": "c",
+          "code": "int scores[3]; scores[0] = 72; scores[1] = 73; scores[2] = 33;",
+          "explanation": "Declares an array of 3 integers and initializes elements using zero-based indexing."
+        },
+        {
+          "seconds": 4688,
+          "language": "c",
+          "code": "const int N = 3; int scores[N]; for (int i = 0; i < N; i++) { scores[i] = get_int(\"Score: \"); }",
+          "explanation": "Uses a constant to specify array length and populates elements dynamically inside a for loop."
+        },
+        {
+          "seconds": 4872,
+          "language": "c",
+          "code": "float average(int length, int array[]) { int sum = 0; for (int i = 0; i < length; i++) { sum += array[i]; } return (float) sum / length; }",
+          "explanation": "Calculates the average of an array by summing values and explicitly casting the total to float before division."
+        },
+        {
+          "seconds": 6271,
+          "language": "c",
+          "code": "string words[2] = {\"HI!\", \"BYE!\"};\nprintf(\"%c\\n\", words[0][0]);",
+          "explanation": "Indexes into an array of strings to retrieve the first character of the first string."
+        },
+        {
+          "seconds": 6514,
+          "language": "c",
+          "code": "int n = 0;\nwhile (name[n] != '\\0')\n{\n    n++;\n}",
+          "explanation": "Manually counts characters in a string array until reaching the terminating null character."
+        },
+        {
+          "seconds": 6883,
+          "language": "c",
+          "code": "int length = strlen(s);\nfor (int i = 0; i < length; i++)\n{\n    printf(\"%c\", s[i]);\n}",
+          "explanation": "Stores the result of strlen in a variable before looping to avoid calling strlen on every iteration."
+        },
+        {
+          "seconds": 7247,
+          "language": "c",
+          "code": "for (int i = 0, n = strlen(s); i < n; i++)\n{\n    if (s[i] >= 'a' && s[i] <= 'z')\n    {\n        printf(\"%c\", s[i] - 32);\n    }\n    else\n    {\n        printf(\"%c\", s[i]);\n    }\n}",
+          "explanation": "Iterates through a string and converts lowercase characters to uppercase manually by subtracting 32 from their ASCII values."
+        },
+        {
+          "seconds": 7548,
+          "language": "c",
+          "code": "#include <cs50.h>\n#include <ctype.h>\n#include <stdio.h>\n#include <string.h>\n\nint main(void)\n{\n    string s = get_string(\"Before: \");\n    printf(\"After:  \");\n    for (int i = 0, n = strlen(s); i < n; i++)\n    {\n        printf(\"%c\", toupper(s[i]));\n    }\n    printf(\"\\n\");\n}",
+          "explanation": "Simplifies string uppercasing using the toupper function from ctype.h."
+        },
+        {
+          "seconds": 7792,
+          "language": "c",
+          "code": "#include <cs50.h>\n#include <stdio.h>\n\nint main(int argc, string argv[])\n{\n    if (argc == 2)\n    {\n        printf(\"hello, %s\\n\", argv[1]);\n    }\n    else\n    {\n        printf(\"hello, world\\n\");\n    }\n}",
+          "explanation": "Demonstrates receiving command line inputs using argc and argv in main."
+        },
+        {
+          "seconds": 8221,
+          "language": "c",
+          "code": "#include <cs50.h>\n#include <stdio.h>\n\nint main(int argc, string argv[])\n{\n    if (argc != 2)\n    {\n        printf(\"Missing command-line argument\\n\");\n        return 1;\n    }\n    printf(\"hello, %s\\n\", argv[1]);\n    return 0;\n}",
+          "explanation": "Uses explicit exit statuses in main: returning 1 to signal missing input arguments and 0 to indicate successful execution."
+        }
+      ],
+      "nodes": [
+        {
+          "name": "C",
+          "definition": "A compiled programming language used for low-level memory and software development.",
+          "category": "language"
+        },
+        {
+          "name": "Iteration",
+          "definition": "The repetition of a process or block of code using loops such as for or while loops.",
+          "category": "concept"
+        },
+        {
+          "name": "Syntax Error",
+          "definition": "An error in the syntax of a coding language that prevents code from compiling successfully.",
+          "category": "concept"
+        },
+        {
+          "name": "Logical Error",
+          "definition": "A flaw in program logic that allows compilation but causes incorrect execution output at runtime.",
+          "category": "concept"
+        },
+        {
+          "name": "Header File",
+          "definition": "A file with extension .h containing declarations of functions and types to be shared between files.",
+          "category": "concept"
+        },
+        {
+          "name": "Function Prototype",
+          "definition": "A declaration of a function that informs the compiler of the function's name, return type, and parameters before its definition.",
+          "category": "concept"
+        },
+        {
+          "name": "Debugger",
+          "definition": "A software tool that enables developers to pause, inspect, and step through code execution line by line.",
+          "category": "tool"
+        },
+        {
+          "name": "Breakpoint",
+          "definition": "A designated stopping point in code set by a programmer to pause execution within a debugger.",
+          "category": "concept"
+        },
+        {
+          "name": "Cryptography",
+          "definition": "The practice and study of techniques for securing communication by transforming readable text into cipher text.",
+          "category": "theory"
+        },
+        {
+          "name": "printf",
+          "definition": "A standard C library function used to print formatted text to the output stream, frequently used for basic logging and debugging.",
+          "category": "tool"
+        },
+        {
+          "name": "Clang",
+          "definition": "An open-source compiler frontend for the C family of programming languages.",
+          "category": "tool"
+        },
+        {
+          "name": "Compiler",
+          "definition": "A program that translates source code written in a high-level language into machine code or assembly code.",
+          "category": "tool"
+        },
+        {
+          "name": "Garbage Value",
+          "definition": "An uninitialized value inside a variable resulting from leftover bits stored in that memory location.",
+          "category": "concept"
+        },
+        {
+          "name": "Rubber Duck Debugging",
+          "definition": "A method of debugging by explaining line-by-line program logic to an inanimate object.",
+          "category": "concept"
+        },
+        {
+          "name": "Preprocessing",
+          "definition": "The initial compilation phase that resolves preprocessor directives and substitutes header file contents.",
+          "category": "concept"
+        },
+        {
+          "name": "Assembly Code",
+          "definition": "A low-level, CPU-specific mnemonic representation of machine instructions.",
+          "category": "theory"
+        },
+        {
+          "name": "Assembling",
+          "definition": "The compilation step converting assembly code instructions into raw binary machine code.",
+          "category": "concept"
+        },
+        {
+          "name": "Linking",
+          "definition": "The final stage of compilation that combines compiled object code files and external libraries into an executable program.",
+          "category": "concept"
+        },
+        {
+          "name": "Array",
+          "definition": "A contiguous block of memory storing multiple values of the same type indexed starting at zero.",
+          "category": "data-structure"
+        },
+        {
+          "name": "Data Types",
+          "definition": "Declarations specifying the size and nature of data stored in memory.",
+          "category": "concept"
+        },
+        {
+          "name": "Memory Layout",
+          "definition": "The arrangement and addressing of individual bytes in hardware memory.",
+          "category": "concept"
+        },
+        {
+          "name": "Integer Truncation",
+          "definition": "The dropping of fractional decimal values when performing division operations on integer types.",
+          "category": "concept"
+        },
+        {
+          "name": "Type Casting",
+          "definition": "Explicitly converting a variable from one data type to another to influence arithmetic operations.",
+          "category": "concept"
+        },
+        {
+          "name": "Constant",
+          "definition": "A variable declared with the const keyword whose value remains immutable after initialization.",
+          "category": "concept"
+        },
+        {
+          "name": "Function",
+          "definition": "A reusable, named block of code that accepts arguments and returns a value.",
+          "category": "concept"
+        },
+        {
+          "name": "String",
+          "definition": "A sequence of characters stored as a null-terminated array in C.",
+          "category": "data-structure"
+        },
+        {
+          "name": "Null Character",
+          "definition": "A byte containing all zero bits (\\0 or NUL, ASCII 0) used to signify the end of a string.",
+          "category": "concept"
+        },
+        {
+          "name": "ASCII",
+          "definition": "A character encoding system mapping characters to numerical values between 0 and 255.",
+          "category": "theory"
+        },
+        {
+          "name": "strlen",
+          "definition": "A function in C's string.h header that computes the length of a null-terminated string.",
+          "category": "tool"
+        },
+        {
+          "name": "Format Specifier",
+          "definition": "A placeholder in C output formatting like %c, %i, or %s that instructs how to interpret and print variable memory.",
+          "category": "concept"
+        },
+        {
+          "name": "Algorithm",
+          "definition": "A step-by-step computational procedure designed to perform a specific task or solve a problem.",
+          "category": "algorithm"
+        },
+        {
+          "name": "Command Line Arguments",
+          "definition": "Parameters passed to a program when it is invoked directly from the terminal command prompt.",
+          "category": "concept"
+        },
+        {
+          "name": "argc",
+          "definition": "The integer parameter passed to C main indicating the count of command line arguments provided.",
+          "category": "concept"
+        },
+        {
+          "name": "argv",
+          "definition": "An array of strings passed to C main containing the individual command line argument tokens.",
+          "category": "data-structure"
+        },
+        {
+          "name": "Exit Status",
+          "definition": "An integer value returned by a program to its operating system environment indicating success (0) or error status (non-zero).",
+          "category": "concept"
+        },
+        {
+          "name": "ctype.h",
+          "definition": "A standard C header file providing functions for testing and mapping individual character values.",
+          "category": "tool"
+        },
+        {
+          "name": "Caesar Cipher",
+          "definition": "A substitution encryption algorithm that shifts each letter in a plaintext message by a fixed numerical key.",
+          "category": "algorithm"
+        },
+        {
+          "name": "Plaintext",
+          "definition": "Unencrypted readable text used as input into an encryption cipher.",
+          "category": "concept"
+        },
+        {
+          "name": "Ciphertext",
+          "definition": "Encrypted output text generated by passing plaintext through an encryption algorithm with a key.",
+          "category": "concept"
+        },
+        {
+          "name": "ROT13",
+          "definition": "A special instance of the Caesar cipher using a fixed alphabet shift key of 13 positions.",
+          "category": "algorithm"
+        }
+      ],
+      "edges": [
+        {
+          "source": "Syntax Error",
+          "target": "C",
+          "relation": "occurs in"
+        },
+        {
+          "source": "Logical Error",
+          "target": "C",
+          "relation": "occurs in"
+        },
+        {
+          "source": "Debugger",
+          "target": "Logical Error",
+          "relation": "helps find"
+        },
+        {
+          "source": "Breakpoint",
+          "target": "Debugger",
+          "relation": "used by"
+        },
+        {
+          "source": "printf",
+          "target": "Logical Error",
+          "relation": "helps identify"
+        },
+        {
+          "source": "Function Prototype",
+          "target": "C",
+          "relation": "used in"
+        },
+        {
+          "source": "Header File",
+          "target": "C",
+          "relation": "used in"
+        },
+        {
+          "source": "Iteration",
+          "target": "C",
+          "relation": "used in"
+        },
+        {
+          "source": "Cryptography",
+          "target": "C",
+          "relation": "implemented in"
+        },
+        {
+          "source": "Clang",
+          "target": "Compiler",
+          "relation": "is a"
+        },
+        {
+          "source": "Compiler",
+          "target": "C",
+          "relation": "uses"
+        },
+        {
+          "source": "Debugger",
+          "target": "Breakpoint",
+          "relation": "uses"
+        },
+        {
+          "source": "Debugger",
+          "target": "Garbage Value",
+          "relation": "uses"
+        },
+        {
+          "source": "Rubber Duck Debugging",
+          "target": "Debugger",
+          "relation": "contrasts with"
+        },
+        {
+          "source": "Preprocessing",
+          "target": "Compiler",
+          "relation": "depends on"
+        },
+        {
+          "source": "Assembly Code",
+          "target": "Assembling",
+          "relation": "depends on"
+        },
+        {
+          "source": "Assembling",
+          "target": "Linking",
+          "relation": "depends on"
+        },
+        {
+          "source": "C",
+          "target": "Data Types",
+          "relation": "uses"
+        },
+        {
+          "source": "Array",
+          "target": "Memory Layout",
+          "relation": "depends on"
+        },
+        {
+          "source": "Array",
+          "target": "Iteration",
+          "relation": "uses"
+        },
+        {
+          "source": "C",
+          "target": "Array",
+          "relation": "supports"
+        },
+        {
+          "source": "Integer Truncation",
+          "target": "Data Types",
+          "relation": "depends on"
+        },
+        {
+          "source": "Type Casting",
+          "target": "Integer Truncation",
+          "relation": "contrasts with"
+        },
+        {
+          "source": "Constant",
+          "target": "C",
+          "relation": "uses"
+        },
+        {
+          "source": "Function",
+          "target": "Array",
+          "relation": "uses"
+        },
+        {
+          "source": "String",
+          "target": "Array",
+          "relation": "is a"
+        },
+        {
+          "source": "String",
+          "target": "Null Character",
+          "relation": "uses"
+        },
+        {
+          "source": "Array",
+          "target": "C",
+          "relation": "is implemented in"
+        },
+        {
+          "source": "Null Character",
+          "target": "ASCII",
+          "relation": "has value in"
+        },
+        {
+          "source": "strlen",
+          "target": "String",
+          "relation": "calculates length of"
+        },
+        {
+          "source": "strlen",
+          "target": "Null Character",
+          "relation": "depends on"
+        },
+        {
+          "source": "Iteration",
+          "target": "Array",
+          "relation": "traverses"
+        },
+        {
+          "source": "Format Specifier",
+          "target": "C",
+          "relation": "used in"
+        },
+        {
+          "source": "Command Line Arguments",
+          "target": "argc",
+          "relation": "uses"
+        },
+        {
+          "source": "Command Line Arguments",
+          "target": "argv",
+          "relation": "uses"
+        },
+        {
+          "source": "argv",
+          "target": "Array",
+          "relation": "is a"
+        },
+        {
+          "source": "argc",
+          "target": "C",
+          "relation": "depends on"
+        },
+        {
+          "source": "C",
+          "target": "Exit Status",
+          "relation": "uses"
+        },
+        {
+          "source": "ctype.h",
+          "target": "C",
+          "relation": "depends on"
+        },
+        {
+          "source": "Caesar Cipher",
+          "target": "Algorithm",
+          "relation": "is a"
+        },
+        {
+          "source": "ROT13",
+          "target": "Caesar Cipher",
+          "relation": "is a"
+        },
+        {
+          "source": "Caesar Cipher",
+          "target": "ASCII",
+          "relation": "uses"
+        },
+        {
+          "source": "Caesar Cipher",
+          "target": "Plaintext",
+          "relation": "uses"
+        },
+        {
+          "source": "Caesar Cipher",
+          "target": "Ciphertext",
+          "relation": "uses"
+        }
+      ]
+    },
+    {
+      "video_id": "6Svu_ae5ebk",
+      "title": "CS50x - Lecture 3 - Algorithms",
+      "channel": "CS50",
+      "summary": "This CS50 lecture introduces algorithms, focusing on search and sorting algorithms like linear search and binary search. It explores time complexity, pseudo code design, and big O notation to measure algorithm efficiency. This lecture introduces algorithms, asymptotic notation including Big O, Omega, and Theta for analyzing algorithmic efficiency, and implements search algorithms in C such as linear search, string comparison using strcmp, and struct-based data structures. This CS50x lecture explores algorithms, focusing on user-defined data types in C, dot notation, memory encapsulation, and sorting algorithms including selection sort and bubble sort with their respective big O and omega analyses. This lecture covers advanced sorting algorithms and recursion, specifically focusing on selection sort, bubble sort, recursion, base cases, and merge sort. The lecture covers the analysis of Merge Sort, comparing its efficiency with older sorting algorithms using Big O notation, and concluding with a side-by-side visual demonstration of Selection Sort, Bubble Sort, and Merge Sort.",
+      "notes": [
+        {
+          "seconds": 131,
+          "heading": "Introduction to Algorithms",
+          "points": [
+            "An algorithm is a step-by-step set of instructions for solving a problem.",
+            "Sorting means ordering information from smallest to largest or alphabetically.",
+            "Searching involves looking for specific information within a dataset."
+          ]
+        },
+        {
+          "seconds": 678,
+          "heading": "Arrays and Linear Search",
+          "points": [
+            "Arrays store values back-to-back in contiguous computer memory.",
+            "Zero indexing starts counting elements from 0 instead of 1.",
+            "Linear search checks each element one by one from left to right."
+          ]
+        },
+        {
+          "seconds": 1045,
+          "heading": "Binary Search and Efficiency",
+          "points": [
+            "Binary search requires a sorted dataset to repeatedly divide the search space in half.",
+            "Logarithmic time complexity makes binary search significantly faster than linear search for large datasets.",
+            "Big O notation is used to describe the upper bound and growth rate of an algorithm's running time."
+          ]
+        },
+        {
+          "seconds": 1776,
+          "heading": "Big O Notation",
+          "points": [
+            "Computer scientists ignore lower order terms and dominant constants when analyzing efficiency.",
+            "As N gets very large, algorithms with better running times scale much more favorably.",
+            "Big O notation describes the upper bound or worst-case scenario of an algorithm."
+          ]
+        },
+        {
+          "seconds": 1898,
+          "heading": "Comparing Search Algorithms",
+          "points": [
+            "Linear search has a Big O of N because it checks elements one by one.",
+            "Binary search has a Big O of log N but requires sorted data to work correctly.",
+            "Sorting data before using binary search is a design decision depending on how many times the search will be performed."
+          ]
+        },
+        {
+          "seconds": 2139,
+          "heading": "Omega and Theta Notation",
+          "points": [
+            "Omega notation is used for lower bounds, representing the best-case scenario or fewest steps.",
+            "Theta notation is used when both Big O and Omega bounds are the same.",
+            "Asymptotic notation describes how a value grows as N approaches infinity."
+          ]
+        },
+        {
+          "seconds": 2322,
+          "heading": "Implementing Linear Search in C",
+          "points": [
+            "C arrays can be statically initialized using curly braces without explicitly specifying the size.",
+            "Linear search can be implemented using a for loop to iterate through an array of integers.",
+            "Main functions return an exit status where 0 indicates success and 1 indicates an error."
+          ]
+        },
+        {
+          "seconds": 2746,
+          "heading": "String Comparison and Phone Books",
+          "points": [
+            "Equality operators like '==' cannot be used directly to compare strings in C.",
+            "The string.h library provides strcmp to compare two strings, returning zero if they are identical.",
+            "Data structures like typedef struct allow combining multiple related variables into a custom data type."
+          ]
+        },
+        {
+          "seconds": 3479,
+          "heading": "User-Defined Data Types and Structs",
+          "points": [
+            "Use typedeff struct to create custom data types in C.",
+            "Encapsulate multiple fields like a name string and a number string inside a single structure.",
+            "Improve code organization by grouping related data together."
+          ]
+        },
+        {
+          "seconds": 3540,
+          "heading": "Dot Notation and Arrays of Structs",
+          "points": [
+            "Initialize arrays of custom structures for structured data storage.",
+            "Use dot notation (.) to access fields inside a struct instance.",
+            "Encapsulation keeps related data together in the computer's memory."
+          ]
+        },
+        {
+          "seconds": 3723,
+          "heading": "Introduction to Sorting Algorithms",
+          "points": [
+            "Transition from searching sorted data to sorting unsorted data.",
+            "Sorting is necessary for efficient algorithms like binary search.",
+            "Demonstrated unsorted numeric arrays using live volunteers on stage."
+          ]
+        },
+        {
+          "seconds": 4026,
+          "heading": "Selection Sort",
+          "points": [
+            "Iteratively find the smallest element in the remaining unsorted portion of the array.",
+            "Swap the smallest element into its correct sorted position.",
+            "Selection sort takes O(n^2) time in both the worst and best cases."
+          ]
+        },
+        {
+          "seconds": 4206,
+          "heading": "Bubble Sort",
+          "points": [
+            "Compare adjacent elements and swap them if they are out of order.",
+            "Larger elements bubble up to the end of the list with each pass.",
+            "Can be optimized with a swap flag to achieve an O(n) best-case time complexity."
+          ]
+        },
+        {
+          "seconds": 5189,
+          "heading": "Visualizing Selection Sort and Bubble Sort",
+          "points": [
+            "Selection sort repeatedly looks for the smallest element, leading to N squared steps.",
+            "Bubble sort compares adjacent pairs, bubbling large elements to the top.",
+            "Both algorithms perform poorly on average and in the worst case with O(n^2) time complexity."
+          ]
+        },
+        {
+          "seconds": 5309,
+          "heading": "Introduction to Recursion",
+          "points": [
+            "Recursion is a programming and mathematical technique where a function is defined in terms of itself or calls itself.",
+            "Recursive functions require a base case to prevent infinite loops.",
+            "Recursive calls reduce the problem into a smaller version of itself."
+          ]
+        },
+        {
+          "seconds": 5733,
+          "heading": "Iteration vs Recursion: Drawing Pyramids",
+          "points": [
+            "An iterative approach uses nested loops to print a Mario-like pyramid.",
+            "A recursive approach draws a pyramid of height N-1 plus one more row.",
+            "Recursive functions need a base case (e.g., when height is less than or equal to 0) to return safely."
+          ]
+        },
+        {
+          "seconds": 6341,
+          "heading": "Merge Sort",
+          "points": [
+            "Merge sort divides a list into halves, recursively sorts them, and then merges the sorted halves.",
+            "The base case for merge sort is a list of size 1, which is already sorted.",
+            "Merge sort is much faster than bubble sort and selection sort because it avoids redundant comparisons and operates in O(n log n) time complexity."
+          ]
+        },
+        {
+          "seconds": 6825,
+          "heading": "Merge Sort Analysis",
+          "points": [
+            "Merge sort requires twice as much space as the original list to perform the merges.",
+            "The algorithm breaks down the list of size 8 into multiple conceptual levels of work.",
+            "Each level requires n steps for the merging process."
+          ]
+        },
+        {
+          "seconds": 6886,
+          "heading": "Logarithmic Levels of Work",
+          "points": [
+            "For 8 elements, there are 3 levels of work.",
+            "The relationship between the number of elements n and the number of levels is log base 2 of n.",
+            "Logarithms explain the depth of the recursive division in merge sort."
+          ]
+        },
+        {
+          "seconds": 6949,
+          "heading": "Big O, Omega, and Theta of Merge Sort",
+          "points": [
+            "The running time of merge sort is O(n log n).",
+            "The lower bound is Omega(n log n) since there are no early-exit optimizations like in bubble sort.",
+            "Because the upper and lower bounds match, the tight bound is Theta(n log n)."
+          ]
+        },
+        {
+          "seconds": 7009,
+          "heading": "Algorithm Comparisons",
+          "points": [
+            "Merge sort divides and conquers the problem into smaller pieces, drastically reducing operations.",
+            "A final visual demonstration compares Selection Sort, Bubble Sort, and Merge Sort side by side to emphasize the difference between O(n^2) and O(n log n)."
+          ]
+        }
+      ],
+      "snippets": [
+        {
+          "seconds": 2444,
+          "language": "c",
+          "code": "for (int i = 0; i < 7; i++) {\n    if (numbers[i] == n) {\n        printf(\"found\\n\");\n        return 0;\n    }\n}\nprintf(\"not found\\n\");\nreturn 1;",
+          "explanation": "Implementing linear search over an integer array in C."
+        },
+        {
+          "seconds": 2807,
+          "language": "c",
+          "code": "if (strcmp(strings[i], s) == 0) {\n    printf(\"found\\n\");\n    return 0;\n}",
+          "explanation": "Using strcmp to compare strings instead of using the equality operator."
+        },
+        {
+          "seconds": 3417,
+          "language": "c",
+          "code": "typedef struct {\n    string name;\n    string number;\n}\nperson;",
+          "explanation": "Defining a custom data structure using typedef struct to couple names and phone numbers."
+        },
+        {
+          "seconds": 3479,
+          "language": "c",
+          "code": "typedef struct {\n    string name;\n    string number;\n} person;\n\nperson people[3];",
+          "explanation": "Defining a custom person struct and creating an array of persons."
+        },
+        {
+          "seconds": 3540,
+          "language": "c",
+          "code": "people[0].name = \"Kelly\";\npeople[0].number = \"+1-617-495-1000\";",
+          "explanation": "Using dot notation to access and assign values to fields inside a struct array element."
+        },
+        {
+          "seconds": 4391,
+          "language": "c",
+          "code": "for (int i = 0; i < n; i++) {\n    int smallest = find_smallest(numbers, i, n - 1);\n    swap(&numbers[i], &numbers[smallest]);\n}",
+          "explanation": "Pseudocode representation of selection sort."
+        },
+        {
+          "seconds": 4822,
+          "language": "c",
+          "code": "for (int i = 0; i < n; i++) {\n    for (int j = 0; j < n - 1; j++) {\n        if (numbers[j] > numbers[j + 1]) {\n            swap(&numbers[j], &numbers[j + 1]);\n        }\n    }\n}",
+          "explanation": "Pseudocode representation of bubble sort."
+        }
+      ],
+      "nodes": [
+        {
+          "name": "Algorithm",
+          "definition": "Step-by-step instructions for solving a problem.",
+          "category": "concept"
+        },
+        {
+          "name": "Linear Search",
+          "definition": "An algorithm that checks each element in a list sequentially until the target is found.",
+          "category": "algorithm"
+        },
+        {
+          "name": "Binary Search",
+          "definition": "A search algorithm that finds the position of a target value within a sorted array by repeatedly dividing the search interval in half.",
+          "category": "algorithm"
+        },
+        {
+          "name": "Array",
+          "definition": "A data structure consisting of a collection of elements stored at contiguous memory locations.",
+          "category": "data-structure"
+        },
+        {
+          "name": "Big O Notation",
+          "definition": "Mathematical notation used to describe the limiting behavior or upper bound of an algorithm's running time.",
+          "category": "theory"
+        },
+        {
+          "name": "Logarithmic Time Complexity",
+          "definition": "Describes an algorithm whose execution time grows logarithmically with the size of the input data.",
+          "category": "theory"
+        },
+        {
+          "name": "Divide and Conquer",
+          "definition": "An algorithm design paradigm based on multi-branched recursion by breaking a problem down into sub-problems.",
+          "category": "concept"
+        },
+        {
+          "name": "Bubble Sort",
+          "definition": "A simple sorting algorithm that repeatedly steps through the list, compares adjacent elements and swaps them if they are in the wrong order.",
+          "category": "algorithm"
+        },
+        {
+          "name": "Selection Sort",
+          "definition": "An in-place comparison sorting algorithm that divides the input list into a sorted and an unsorted region.",
+          "category": "algorithm"
+        },
+        {
+          "name": "Merge Sort",
+          "definition": "An efficient, general-purpose, comparison-based sorting algorithm using divide and conquer.",
+          "category": "algorithm"
+        },
+        {
+          "name": "Omega Notation",
+          "definition": "Mathematical notation describing the lower bound or best-case performance of an algorithm.",
+          "category": "theory"
+        },
+        {
+          "name": "Theta Notation",
+          "definition": "Mathematical notation used when an algorithm's upper and lower bounds are the same.",
+          "category": "theory"
+        },
+        {
+          "name": "String",
+          "definition": "A sequence of characters stored in memory, commonly terminated by a null character.",
+          "category": "data-structure"
+        },
+        {
+          "name": "strcmp",
+          "definition": "A library function used to compare two strings lexicographically in C.",
+          "category": "language"
+        },
+        {
+          "name": "string.h",
+          "definition": "A header file in C containing functions for manipulating strings.",
+          "category": "language"
+        },
+        {
+          "name": "typedef struct",
+          "definition": "A keyword combination in C used to define custom compound data structures.",
+          "category": "language"
+        },
+        {
+          "name": "C",
+          "definition": "A general-purpose programming language used for systems programming.",
+          "category": "language"
+        },
+        {
+          "name": "Exit Status",
+          "definition": "An integer code returned by a program to indicate success or failure to the operating system.",
+          "category": "concept"
+        },
+        {
+          "name": "Dot Notation",
+          "definition": "Syntax using a period to access fields inside a structure or object.",
+          "category": "concept"
+        },
+        {
+          "name": "Encapsulation",
+          "definition": "The bundling of data and methods operating on that data within a single unit or data structure.",
+          "category": "concept"
+        },
+        {
+          "name": "Iteration",
+          "definition": "The repetition of a process in order to generate a sequence of outcomes.",
+          "category": "concept"
+        },
+        {
+          "name": "Compiler",
+          "definition": "Software that translates source code into machine code.",
+          "category": "tool"
+        },
+        {
+          "name": "Recursion",
+          "definition": "The process in which a function calls itself directly or indirectly.",
+          "category": "concept"
+        },
+        {
+          "name": "Base Case",
+          "definition": "The condition in a recursive function that stops the recursion from continuing infinitely.",
+          "category": "concept"
+        },
+        {
+          "name": "Recursive Case",
+          "definition": "The part of the recursive function where the function calls itself with a smaller problem.",
+          "category": "concept"
+        },
+        {
+          "name": "O(n^2) Time Complexity",
+          "definition": "An algorithmic time complexity where the execution time grows quadratically with the input size.",
+          "category": "theory"
+        },
+        {
+          "name": "O(n log n) Time Complexity",
+          "definition": "An algorithmic time complexity typical of efficient divide and conquer sorting algorithms like merge sort.",
+          "category": "theory"
+        },
+        {
+          "name": "Function",
+          "definition": "A block of organized, reusable code that is used to perform a single, related action.",
+          "category": "concept"
+        },
+        {
+          "name": "Big Omega Notation",
+          "definition": "Mathematical notation used to describe the lower bound and asymptotic performance of an algorithm.",
+          "category": "theory"
+        },
+        {
+          "name": "Big Theta Notation",
+          "definition": "Mathematical notation used to describe the tight bound and asymptotic performance of an algorithm.",
+          "category": "theory"
+        }
+      ],
+      "edges": [
+        {
+          "source": "Linear Search",
+          "target": "Algorithm",
+          "relation": "is a"
+        },
+        {
+          "source": "Binary Search",
+          "target": "Algorithm",
+          "relation": "is a"
+        },
+        {
+          "source": "Bubble Sort",
+          "target": "Algorithm",
+          "relation": "is a"
+        },
+        {
+          "source": "Selection Sort",
+          "target": "Algorithm",
+          "relation": "is a"
+        },
+        {
+          "source": "Merge Sort",
+          "target": "Algorithm",
+          "relation": "is a"
+        },
+        {
+          "source": "Binary Search",
+          "target": "Array",
+          "relation": "uses"
+        },
+        {
+          "source": "Linear Search",
+          "target": "Array",
+          "relation": "uses"
+        },
+        {
+          "source": "Binary Search",
+          "target": "Divide and Conquer",
+          "relation": "uses"
+        },
+        {
+          "source": "Binary Search",
+          "target": "Logarithmic Time Complexity",
+          "relation": "depends on"
+        },
+        {
+          "source": "Linear Search",
+          "target": "Binary Search",
+          "relation": "contrasts with"
+        },
+        {
+          "source": "Big O Notation",
+          "target": "Algorithm",
+          "relation": "describes"
+        },
+        {
+          "source": "Omega Notation",
+          "target": "Algorithm",
+          "relation": "describes"
+        },
+        {
+          "source": "Theta Notation",
+          "target": "Algorithm",
+          "relation": "describes"
+        },
+        {
+          "source": "strcmp",
+          "target": "String",
+          "relation": "uses"
+        },
+        {
+          "source": "string.h",
+          "target": "strcmp",
+          "relation": "contains"
+        },
+        {
+          "source": "C",
+          "target": "strcmp",
+          "relation": "uses"
+        },
+        {
+          "source": "C",
+          "target": "typedef struct",
+          "relation": "uses"
+        },
+        {
+          "source": "typedef struct",
+          "target": "Array",
+          "relation": "contrasts with"
+        },
+        {
+          "source": "Selection Sort",
+          "target": "Big O Notation",
+          "relation": "has worst case"
+        },
+        {
+          "source": "Selection Sort",
+          "target": "Omega Notation",
+          "relation": "has best case"
+        },
+        {
+          "source": "Bubble Sort",
+          "target": "Big O Notation",
+          "relation": "has worst case"
+        },
+        {
+          "source": "Bubble Sort",
+          "target": "Omega Notation",
+          "relation": "has best case"
+        },
+        {
+          "source": "Selection Sort",
+          "target": "Theta Notation",
+          "relation": "is bound by"
+        },
+        {
+          "source": "Binary Search",
+          "target": "Selection Sort",
+          "relation": "depends on"
+        },
+        {
+          "source": "Binary Search",
+          "target": "Bubble Sort",
+          "relation": "depends on"
+        },
+        {
+          "source": "Selection Sort",
+          "target": "Array",
+          "relation": "uses"
+        },
+        {
+          "source": "Bubble Sort",
+          "target": "Array",
+          "relation": "uses"
+        },
+        {
+          "source": "Dot Notation",
+          "target": "Encapsulation",
+          "relation": "uses"
+        },
+        {
+          "source": "Selection Sort",
+          "target": "Iteration",
+          "relation": "uses"
+        },
+        {
+          "source": "Bubble Sort",
+          "target": "Iteration",
+          "relation": "uses"
+        },
+        {
+          "source": "Selection Sort",
+          "target": "O(n^2) Time Complexity",
+          "relation": "has"
+        },
+        {
+          "source": "Bubble Sort",
+          "target": "O(n^2) Time Complexity",
+          "relation": "has"
+        },
+        {
+          "source": "Merge Sort",
+          "target": "O(n log n) Time Complexity",
+          "relation": "has"
+        },
+        {
+          "source": "Merge Sort",
+          "target": "Recursion",
+          "relation": "uses"
+        },
+        {
+          "source": "Merge Sort",
+          "target": "Divide and Conquer",
+          "relation": "is a"
+        },
+        {
+          "source": "Recursion",
+          "target": "Base Case",
+          "relation": "depends on"
+        },
+        {
+          "source": "Recursion",
+          "target": "Recursive Case",
+          "relation": "depends on"
+        },
+        {
+          "source": "Recursion",
+          "target": "Function",
+          "relation": "uses"
+        },
+        {
+          "source": "Iteration",
+          "target": "Selection Sort",
+          "relation": "contrasts with"
+        },
+        {
+          "source": "Merge Sort",
+          "target": "Divide and Conquer",
+          "relation": "uses"
+        },
+        {
+          "source": "Merge Sort",
+          "target": "Array",
+          "relation": "uses"
+        },
+        {
+          "source": "Big Omega Notation",
+          "target": "Big O Notation",
+          "relation": "contrasts with"
+        },
+        {
+          "source": "Big Theta Notation",
+          "target": "Big O Notation",
+          "relation": "depends on"
+        }
+      ]
+    },
+    {
+      "video_id": "R8_veQiYBjI",
+      "title": "GitHub Actions Tutorial - Basic Concepts and CI/CD Pipeline with Docker",
+      "channel": "TechWorld with Nana",
+      "summary": "An introductory tutorial on GitHub Actions, covering basic concepts, developer workflows, and a hands-on CI/CD pipeline demonstration that builds a Java Gradle project into a Docker image and pushes it to Docker Hub.",
+      "notes": [
+        {
+          "seconds": 0,
+          "heading": "Introduction to GitHub Actions",
+          "points": [
+            "GitHub Actions is a platform to automate software development workflows, not just a CI/CD tool.",
+            "Automates tedious, time-consuming, and error-prone developer tasks."
+          ]
+        },
+        {
+          "seconds": 123,
+          "heading": "Developer Workflows and Events",
+          "points": [
+            "Open source maintainers face many organizational tasks like managing issues, pull requests, and releases.",
+            "Events (e.g., creating a pull request, opening an issue, merging to master) trigger automated actions.",
+            "A combination of actions makes up a workflow."
+          ]
+        },
+        {
+          "seconds": 428,
+          "heading": "CI/CD Pipelines and Advantages",
+          "points": [
+            "CI/CD is the most common workflow for software projects.",
+            "GitHub Actions integrates directly into the code repository, eliminating the need for separate third-party CI/CD tools like Jenkins.",
+            "Designed to be easy for developers to set up without requiring a dedicated devops engineer."
+          ]
+        },
+        {
+          "seconds": 614,
+          "heading": "Workflow Templates and Syntax",
+          "points": [
+            "Repositories include pre-configured workflow templates categorized by language and task.",
+            "Workflow files are written in YAML and stored in the .github/workflows directory.",
+            "Uses the 'uses' attribute for pre-built actions and 'run' for executing shell commands."
+          ]
+        },
+        {
+          "seconds": 1281,
+          "heading": "Execution Environment and Matrix Builds",
+          "points": [
+            "Workflows run on fresh GitHub-managed servers for each job.",
+            "Supports running jobs on Ubuntu, Windows, and Mac OS.",
+            "Can use matrix strategies to test across multiple operating systems in parallel."
+          ]
+        },
+        {
+          "seconds": 1464,
+          "heading": "Hands-On Demo: Building and Pushing Docker Images",
+          "points": [
+            "Demonstrates adding a step to build and push a Docker image to Docker Hub using community actions.",
+            "Uses repository secrets to securely store and reference credentials like usernames and passwords."
+          ]
+        }
+      ],
+      "snippets": [],
+      "nodes": [
+        {
+          "name": "GitHub Actions",
+          "definition": "A platform to automate software development workflows and CI/CD pipelines.",
+          "category": "tool"
+        },
+        {
+          "name": "CI/CD Pipeline",
+          "definition": "A workflow that automates the building, testing, and deployment of software.",
+          "category": "concept"
+        },
+        {
+          "name": "Docker",
+          "definition": "A tool used for containerizing applications into images.",
+          "category": "tool"
+        },
+        {
+          "name": "YAML",
+          "definition": "A human-readable data serialization language used for writing GitHub Actions workflow files.",
+          "category": "language"
+        },
+        {
+          "name": "Git",
+          "definition": "A distributed version control system integrated with GitHub.",
+          "category": "tool"
+        },
+        {
+          "name": "Jenkins",
+          "definition": "An alternative third-party CI/CD automation server.",
+          "category": "tool"
+        },
+        {
+          "name": "Docker Hub",
+          "definition": "A hosted repository service for finding and sharing container images.",
+          "category": "tool"
+        }
+      ],
+      "edges": [
+        {
+          "source": "GitHub Actions",
+          "target": "CI/CD Pipeline",
+          "relation": "automates"
+        },
+        {
+          "source": "GitHub Actions",
+          "target": "YAML",
+          "relation": "uses"
+        },
+        {
+          "source": "GitHub Actions",
+          "target": "Docker",
+          "relation": "integrates with"
+        },
+        {
+          "source": "GitHub Actions",
+          "target": "Jenkins",
+          "relation": "contrasts with"
+        },
+        {
+          "source": "Docker",
+          "target": "Docker Hub",
+          "relation": "pushes to"
+        }
+      ]
+    }
+  ]
+}

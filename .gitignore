@@ -1,0 +1,6 @@
+.env
+.venv/
+__pycache__/
+data/transcripts/
+*.transcript.txt
+build_wiki.old.py
