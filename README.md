@@ -1,40 +1,141 @@
 # YouTube & Lecture Knowledge-Graph Agent
 
-Live site: https://lecture-knowledge-graph.netlify.app
+***Turn YouTube videos and lecture content into structured knowledge graphs.***
 
-## Architecture
-YouTube URL(s) -> extractor.py -> synthesizer.py (Gemini, JSON schema)
--> data/knowledge_base.json -> build_wiki.py -> site/ -> GitHub -> Netlify
+This Python application processes YouTube videos and lecture material, uses Google Gemini to identify key concepts, entities, and relationships, and generates an interactive knowledge graph for visual exploration.
 
-## Run
-    python -m venv .venv
-    source .venv/bin/activate        # Windows: .venv\Scripts\activate
-    pip install -r requirements.txt
-    cp .env.example .env             # add your key
-    python synthesizer.py "YOUTUBE_URL"
-    python build_wiki.py
-    python -m unittest discover -s tests -t .
+---
 
-## Graph schema
-Node: name, definition, category. Edge: source, target, relation.
-Concepts with the same name are merged across lectures.
+## How It Works:
+1. **Collects Source Material:** It ingests YouTube video content/transcripts and lecture inputs for processing.
+2. **Extracts Concepts & Links:** It identifies core topics, entities, and how ideas connect across the material.
+3. **Structures the Graph:** Google Gemini organizes the extracted information into nodes and relationships (edges) in a structured format.
+4. **Renders the Knowledge Graph:** The application builds an interactive graph view so you can explore topics and connections visually.
 
-## Security
-Keys stay in .env. All model and web text is escaped. A Content Security
-Policy and a script integrity hash limit what the page can run.
+---
 
-## Credits
-- https://www.youtube.com/watch?v=h5Gc1n8ZuU8 (CS50 Week 2 - Arrays)
-- https://www.youtube.com/watch?v=6Svu_ae5ebk (CS50 Week 3 - Algorithms)
-- https://www.youtube.com/watch?v=R8_veQiYBjI (Github Actions - TechWorld with Nana)
-- https://www.thepcmanwebsite.com/free_css_templates.shtml (CSS Template)
-  
-## Limitations
-AI notes can be wrong. Synonyms are not merged. Unofficial transcript access can break. Rate limits can occur; wait a few minutes or hours to retry.
+## Demo & Live Preview
+- **Live App:** *(Add Netlify deployment URL here)*
+- **Demo Video:** *(Add YouTube walkthrough link here, if available)*
 
-## Reflection
-- Because synthesizer.py and extractor.py calls on Gemini's free models, it often throws the 503 error, or the 504 error, due to the demand the servers needs for the client's request. This cannot be fixed on the programmer's end or the client's end. The only workaround to this is to wait for a few minutes and try again. 
-- To locally test if the webpage with the graph works, run the build_wiki.py file to create an index.html file. Next, in the terminal, run `python -m http.server 8000` to host the html file locally, and give it a few seconds to initialise. After that, on a browser tab, go to https://localhost:8000/site, and from there, you could see the page load locally from your computer!
+---
 
-## Video Link
-[Video Demo & Overview](https://youtu.be/tAySyXrYqhE) 
+## System Architecture
+
+```text
+[YouTube Video / Lecture Input]
+              │
+              ▼
+[Content Ingestion & Prep] ──► Extracts/prepares transcript and lecture text
+              │
+              ▼
+[Intelligence Layer] ────────► Google AI Studio (Gemini API)
+              │                 • Identifies key concepts & entities
+              │                 • Maps relationships between topics
+              │                 • Outputs structured graph data
+              ▼
+[Graph & Web Layer] ─────────► Renders interactive nodes and edges
+              │                 
+              ▼
+[Deployment] ────────────────► Hosted on Netlify
+```
+
+## Key Features & Engineering Design Decisions
+- Concept & Relationship Extraction: Converts raw lecture and video explanations into structured nodes and connections rather than plain text summaries.
+
+- Gemini AI Integration: Uses Google Gemini (GEMINI_API_KEY) to parse lecture material and map relationships between concepts.
+
+- Interactive Graph Exploration: Presents connected topics visually so learners can trace how ideas relate across a lecture or video.
+
+- Web Deployment: Configured for hosting on Netlify for straightforward sharing and browser access.
+
+## Tech Stack
+- Language: Python 3.14
+
+- AI Model: Google Gemini API
+
+- Hosting / Deployment: Netlify
+
+- Version Control: Git & GitHub
+
+## Project Structure
+
+```text
+lecture-knowledge-graph/
+├── .env.example        # Template for required environment variables
+├── .gitignore          # Excludes .env, .venv, __pycache__, and local build artifacts
+├── requirements.txt    # Python dependencies
+├── README.md           # Project documentation
+└── ...                 # Application source code, graph logic, and frontend/static files
+```
+
+## Local Setup & Installation
+
+**1. Clone the repository** 
+```bash
+git clone [https://github.com/windows-2000/lecture-knowledge-graph.git](https://github.com/windows-2000/lecture-knowledge-graph.git)
+cd lecture-knowledge-graph
+```
+**2. Create and activate a virtual environment**
+```bash
+python -m venv .venv
+# macOS / Linux:
+source .venv/bin/activate
+# Windows (Command Prompt):
+.venv\Scripts\activate.bat
+```
+**3.Install dependencies**
+```bash
+pip install -r requirements.txt
+```
+**4.Configure environment variables**
+Copy the example environment file and add your credentials:
+```bash
+cp .env.example .env
+```
+Open .env and without quotes, fill in your values.
+```env
+GEMINI_API_KEY=YourGoogleAIStudioApiKey
+```
+**5. Run the project locally**
+```bash
+python extractor.py "youtube.com/watch?v=VideoURLHereQuoted"
+python synthesizer.py "YT link here; you can put as many links as you want as argument variables, as long as they're individually quoted"
+python build_wiki.py
+python -m http.server 8000
+```
+Whilst the local server is activated, on your browser, open `localhost:8000`.
+
+## Netlify Deployment
+To deploy this project on Netlify:
+
+- Push your changes to GitHub (windows-2000/lecture-knowledge-graph).
+
+- Import the repository into Netlify.
+
+- Go to Site configuration → Environment variables and add GEMINI_API_KEY (plus any other required environment variables).
+
+- Set your Build command and Publish directory in Netlify's build settings, then deploy.
+
+## Known Limitations
+- Transcript & Input Quality: Graph accuracy depends on clear audio/transcripts or well-structured lecture text; noisy captions or missing context can produce incomplete links.
+
+- LLM Extraction Variability: Model-generated concept labels and edge relationships may occasionally group broad topics or miss subtle distinctions and require review. 
+
+- Large Lectures: Long videos or multi-part lectures can hit token or processing limits unless split or chunked.
+
+- As this is a free model of Gemini, it is very possible for errors 503 and 429 to occur. Wait for a few minutes to try again.
+
+## What I Learned
+- Prompting for Structured Graph Data: Guiding an LLM to return consistent concepts and relationships makes it much easier to render nodes and edges reliably.
+
+- Environment & Secret Handling: Keeping API keys in .env locally and in Netlify environment variables prevents secrets from being committed to GitHub.
+
+- Turning Unstructured Media into Visual Maps: Transforming linear video/lecture content into a graph highlights core ideas and dependencies faster than reading notes alone.
+
+- Future Improvements (V2 Roadmap)
+Add timestamp jump links on graph nodes so clicking a concept opens the relevant moment in the YouTube video.
+
+- Support exporting knowledge graphs (such as JSON, PNG, or Markdown study notes) for offline review.
+
+- Add filtering or search to highlight specific topics or subgraphs in dense lectures.
